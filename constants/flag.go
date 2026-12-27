@@ -36,4 +36,13 @@ const (
 	TimeoutFlag       = "timeout"
 	TargetArchFlag    = "target-arch"
 	RootFSFlag        = "rootfs"
+	AppFlag           = "app"
+	ContainerFlag     = "container"
+	StreamFlag        = "stream"
+	ContainsFlag      = "contains"
+	KindFlag          = "kind"
+	SinceFlag         = "since"
+	FromFlag          = "from"
+	ToFlag            = "to"
+	LimitFlag         = "limit"
 )
