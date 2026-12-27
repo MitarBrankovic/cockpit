@@ -16,6 +16,7 @@ import (
 	get "github.com/c12s/cockpit/cmd/get"
 	image "github.com/c12s/cockpit/cmd/image"
 	list "github.com/c12s/cockpit/cmd/list"
+	logs "github.com/c12s/cockpit/cmd/logs"
 	place "github.com/c12s/cockpit/cmd/place"
 	put "github.com/c12s/cockpit/cmd/put"
 	validate "github.com/c12s/cockpit/cmd/validate"
@@ -91,6 +92,9 @@ func init() {
 
 	// VM Commands
 	RootCmd.AddCommand(vm.VmsCmd)
+
+	// Log Commands
+	RootCmd.AddCommand(logs.LogsCmd)
 
 	// Create Commands
 	CreateCmd.AddCommand(create.CreateSchemaCmd)

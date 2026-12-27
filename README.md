@@ -53,6 +53,7 @@ binary via the lunar-gateway HTTP API.
 - **Configuration Management**: Manage both config groups and standalone configs, including placing, listing, and diffing configurations.
 - **OS Image Management**: Build images and qcow2 disks through Supernova, then apply digest-pinned updates, canary-gated rollouts, and rollback for `os_update`-capable nodes.
 - **VM Management**: Declare the desired VM fleet on a `run_vms` host and inspect observed status.
+- **Log Management**: Read the container logs and lifecycle events that the cosmicdust agents collect on the nodes.
 
 ## Table of Contents
 - [Getting Started](#getting-started)
@@ -61,6 +62,7 @@ binary via the lunar-gateway HTTP API.
   - [Node Management](#node-management)
   - [OS Image Management (bootc)](#os-image-management-bootc)
   - [VM Management](#vm-management)
+  - [Log Management](#log-management)
   - [Relationship Management](#relationship-management)
   - [Label Management](#label-management)
   - [Schema Management](#schema-management)
@@ -352,6 +354,28 @@ the same declaratively, together with the OS.
 cockpit vms list --host <host-node-id>     # desired set (in Magnetar) + each VM's node id
 cockpit vms status --host <host-node-id> [--org <org>]   # observed state; with --org also each VM's booted OS
 ```
+
+### Log Management
+
+Container logs and lifecycle events, collected on the nodes by the cosmicdust
+agents and read back through the gateway's log routes, oldest first.
+
+```bash
+cockpit logs nodes                                    # nodes that sent logs or events
+cockpit logs containers --node-id <node>              # containers seen on a node, with their applications
+cockpit logs get --node-id <node> --container star_1 --since 15m
+cockpit logs get --node-id <node> --app magnetar --contains 'node gc' --limit 20
+cockpit logs events --node-id <node> --kind oom --since 24h
+```
+`logs get` filters by `--app`, `--container` (a name or an ID), `--stream`
+(`stdout` or `stderr`) and `--contains` (words the line must have);
+`logs events` by `--container` and `--kind` (`create`, `start`, `exit`,
+`oom`, `restart`, `remove`). Every command takes a period: `--since
+<duration>`, or `--from` / `--to` as RFC 3339 times; without one a listing
+starts at the oldest entry the index keeps. `--limit` caps what is printed
+(100 by default, `0` for everything) and `--output json` prints the answers
+as they came. In the local Compose stack one agent follows the whole Docker
+host and reports as node `docker-host`.
 
 ### Relationship Management
 
